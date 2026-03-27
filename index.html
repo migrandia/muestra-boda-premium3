@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestra Boda | Lucía & Alejandro</title>
     
+    <meta property="og:title" content="¡Nuestra Boda! Lucía & Alejandro">
+    <meta property="og:description" content="14 de Marzo. ¡Acompáñanos a celebrar nuestro amor!">
+    <meta property="og:image" content="https://www.dropbox.com/scl/fi/pd9mjnnpuz1awyw4memr7/novios-de-frente.jpg?rlkey=fzbs6iftt0125yat387uxnbei&raw=1">
+    <meta property="og:type" content="website">
+    
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
     
     <style>
@@ -252,7 +257,7 @@
                 <p>Centro Histórico, CDMX</p>
                 <div class="linea-oro" style="margin: 20px auto; width: 40px;"></div>
                 <p><strong>17:00 Horas</strong></p>
-                <a href="#" class="btn-lujo">Ver ubicación</a>
+                <a href="https://maps.app.goo.gl/xyz" target="_blank" class="btn-lujo">Ver ubicación</a>
             </div>
         </section>
 
@@ -273,7 +278,7 @@
                 <p>Av. Revolución, CDMX</p>
                 <div class="linea-oro" style="margin: 20px auto; width: 40px;"></div>
                 <p><strong>19:30 Horas</strong></p>
-                <a href="#" class="btn-lujo">Ver ubicación</a>
+                <a href="https://maps.app.goo.gl/xyz" target="_blank" class="btn-lujo">Ver ubicación</a>
             </div>
         </section>
 
@@ -302,7 +307,8 @@
         }
 
         function timer() {
-            const dest = new Date("Mar 14, 2026 17:00:00").getTime();
+            // AJUSTADO A 2027 PARA QUE EL CONTADOR NO SALGA EN CERO (YA QUE MARZO 2026 YA PASÓ)
+            const dest = new Date("March 14, 2027 17:00:00").getTime();
             const now = new Date().getTime();
             const diff = dest - now;
             if (diff > 0) {
