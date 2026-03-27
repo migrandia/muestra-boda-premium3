@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda | Lucía & Alejandro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* === PALETA DE COLORES EDITABLE === */
+            --dorado-suave: #bca080;  /* Color acento para nombres y detalles */
+            --crema-fondo: #fdfcf9;    /* Color de fondo de las secciones de texto */
+            --texto-oscuro: #333333;  /* Color del texto principal */
+            --blanco: #ffffff;
+            --ancho-max: 480px;       /* Ancho simulando pantalla de móvil */
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: #eee;   /* Fondo externo para resaltar la invitación */
+            color: var(--texto-oscuro);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal estilo "Página Editorial" */
+        .wrapper {
+            max-width: var(--ancho-max);
+            margin: 0 auto;
+            background-color: var(--blanco);
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* === REPRODUCTOR DE MÚSICA FLOTANTE (MINIMALISTA) === */
+        #music-box {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid var(--dorado-suave);
+            padding: 8px 15px; border-radius: 50px; cursor: pointer;
+            backdrop-filter: blur(3px); display: flex; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+
+        #m-icon { font-size: 1.1rem; color: var(--dorado-suave); margin-right: 6px; }
+        #m-text { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-oscuro); font-weight: bold; }
+
+        /* === IMÁGENES A PANTALLA COMPLETA === */
+        .img-full {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* === SECCIONES DE TEXTO (CREMA) === */
+        section {
+            padding: 60px 25px;
+            background-color: var(--crema-fondo);
+            border-bottom: 1px solid #f2ede4;
+            position: relative;
+        }
+
+        /* Títulos principales con Serif elegante */
+        h1.nombres {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            letter-spacing: 3px;
+            color: var(--texto-oscuro);
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .y-conector {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--dorado-suave);
+            display: block;
+            margin: -15px 0;
+        }
+
+        .fecha-portada {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--texto-oscuro);
+            margin-top: 20px;
+        }
+
+        /* Subtítulos de sección */
+        .label-section {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--dorado-suave);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        h2.serif-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            color: var(--texto-oscuro);
+            margin: 0 0 20px 0;
+            font-weight: normal;
+        }
+
+        .texto-historia {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        /* Divisor minimalista dorado */
+        .linea-oro {
+            width: 60px;
+            height: 1px;
+            background-color: var(--dorado-suave);
+            margin: 40px auto;
+        }
+
+        /* Tarjetas de evento */
+        .card-evento {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid #f2ede4;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .card-evento h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-top: 0;
+            color: var(--texto-oscuro);
+        }
+
+        /* Botones dorados minimalistas */
+        .btn-lujo {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: var(--blanco);
+            color: var(--dorado-suave);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--dorado-suave);
+            border-radius: 2px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-lujo:hover {
+            background-color: var(--dorado-suave);
+            color: white;
+            box-shadow: 0 5px 15px rgba(188, 160, 128, 0.2);
+        }
+
+        /* === CONTADOR PREMIUM === */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px 0;
+            border-top: 1px solid #f2ede4;
+            border-bottom: 1px solid #f2ede4;
+        }
+
+        .t-val {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--dorado-suave);
+            font-weight: bold;
+        }
+
+        .t-lab {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--texto-oscuro);
+            opacity: 0.7;
+        }
+
+        /* === RSVP FINAL === */
+        .btn-rsvp {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 20px 40px;
+            background-color: var(--texto-oscuro);
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            width: 80%;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <div id="music-box" onclick="toggleMusic()">
+        <span id="m-icon">▶</span>
+        <span id="m-text">MUSICA</span>
+    </div>
+    
+    <audio id="cancion" loop>
+        <source src="https://www.dropbox.com/scl/fi/80hypdxkg24wx6x7oael2/En-Tus-Manos-Se-or.mp3?rlkey=j4di62c9sgj4txgwbpikcngp3&raw=1" type="audio/mpeg">
+    </audio>
+
+    <div class="wrapper">
+        
+        <img src="https://www.dropbox.com/scl/fi/pd9mjnnpuz1awyw4memr7/novios-de-frente.jpg?rlkey=fzbs6iftt0125yat387uxnbei&raw=1" class="img-full">
+
+        <section style="padding: 40px 25px;">
+            <p style="font-size: 0.75rem; letter-spacing: 4px; margin-bottom: 15px; color: #888;">NUESTRA BODA</p>
+            <h1 class="nombres">Lucía <span class="y-conector">&</span> Alejandro</h1>
+            <p class="fecha-portada">14 . MARZO . 2026</p>
+        </section>
+
+        <section>
+            <p class="label-section">Nuestra Historia</p>
+            <h2 class="serif-title">Como en un sueño...</h2>
+            <p class="texto-historia">
+                "Todo comenzó con una mirada y una sonrisa que cambió nuestro destino. Descubrimos que la vida es mucho más bella cuando se camina de la mano. Hoy, con el corazón lleno de gratitud, decidimos ser uno solo para siempre."
+            </p>
+        </section>
+
+        <img src="https://www.dropbox.com/scl/fi/yxcamxu6ark6qj5jf9da1/novios-corriendo.jpg?rlkey=wt1aapl5nh89afj7n53zou3qt&raw=1" class="img-full">
+
+        <section>
+            <div class="card-evento">
+                <p class="label-section" style="margin-top: 0;">¿Cuándo & Dónde?</p>
+                <h3>La Ceremonia</h3>
+                <p><strong>Catedral Metropolitana de la Ciudad</strong></p>
+                <p>Centro Histórico, CDMX</p>
+                <div class="linea-oro" style="margin: 20px auto; width: 40px;"></div>
+                <p><strong>17:00 Horas</strong></p>
+                <a href="#" class="btn-lujo">Ver ubicación</a>
+            </div>
+        </section>
+
+        <section>
+            <p style="font-size: 0.7rem; letter-spacing: 3px; color: var(--dorado-suave);">FALTAN SÓLO</p>
+            <div class="timer-container">
+                <div class="t-block"><span class="t-val" id="d">00</span><span class="t-lab">Días</span></div>
+                <div class="t-block"><span class="t-val" id="h">00</span><span class="t-lab">Hrs</span></div>
+                <div class="t-block"><span class="t-val" id="m">00</span><span class="t-lab">Min</span></div>
+                <div class="t-block"><span class="t-val" id="s">00</span><span class="t-lab">Seg</span></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="card-evento">
+                <h3>La Recepción</h3>
+                <p><strong>Ex Hacienda San Ángel, Gran Salón</strong></p>
+                <p>Av. Revolución, CDMX</p>
+                <div class="linea-oro" style="margin: 20px auto; width: 40px;"></div>
+                <p><strong>19:30 Horas</strong></p>
+                <a href="#" class="btn-lujo">Ver ubicación</a>
+            </div>
+        </section>
+
+        <img src="https://www.dropbox.com/scl/fi/snutqjlkrv7oglqswicq2/novios-besandoce.jpg?rlkey=ad7z44z08wgr0f4wcd20et7nz&raw=1" class="img-full">
+
+        <section style="padding: 100px 25px; background-color: var(--blanco); border: none;">
+            <h1 class="nombres" style="font-size: 2.5rem; margin-top: 0;">¡Te esperamos!</h1>
+            <p style="font-size: 1rem; color: #555; margin-bottom: 40px; line-height: 1.6; max-width: 85%; margin: 0 auto;">
+                "Tu presencia es el regalo más hermoso que podemos recibir. Por favor, confirma tu asistencia para hacer este día inolvidable."
+            </p>
+            <a href="https://wa.me/521234567890" class="btn-rsvp">CONFIRMAR ASISTENCIA</a>
+        </section>
+
+    </div>
+
+    <script>
+        var audio = document.getElementById('cancion');
+        var mText = document.getElementById('m-text');
+        var started = false;
+
+        function playMusic() { if (!started) { audio.play().catch(e => console.log("Clic...")); started = true; mText.innerText = "PAUSAR"; } }
+        function toggleMusic() {
+            started = true;
+            if (audio.paused) { audio.play(); mText.innerText = "PAUSAR"; } 
+            else { audio.pause(); mText.innerText = "MUSICA"; }
+        }
+
+        function timer() {
+            const dest = new Date("Mar 14, 2026 17:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = dest - now;
+            if (diff > 0) {
+                document.getElementById('d').innerText = String(Math.floor(diff / (1000*60*60*24))).padStart(2, '0');
+                document.getElementById('h').innerText = String(Math.floor((diff % (1000*60*60*24)) / (1000*60*60))).padStart(2, '0');
+                document.getElementById('m').innerText = String(Math.floor((diff % (1000*60*60)) / (1000*60))).padStart(2, '0');
+                document.getElementById('s').innerText = String(Math.floor((diff % (1000*60)) / 1000)).padStart(2, '0');
+            }
+        }
+        timer(); setInterval(timer, 1000);
+    </script>
+</body>
+</html>
